@@ -1,0 +1,26 @@
+@if (isAddingTask) {
+  <app-new-task
+    [userId]="userId"
+    [isAddingTask]="isAddingTask"
+    (taskCloseEmitter)="onCancelTask()"
+  />
+  <!-- (submitEmitter)="onSubmitTask($event)" // attribute of app-new-task -->
+}
+
+<section id="tasks">
+  <header>
+    <h2>{{ name }}'s Tasks</h2>
+    <menu>
+      <button type="button" (click)="onAddingTask()">Add Task</button>
+    </menu>
+  </header>
+
+  <ul>
+    @for (task of filteredTasks; track task.id) {
+      <li>
+        <app-task [task]="task" />
+        <!-- (complete)="onCompleteTask($event)" // attribute of app-task -->
+      </li>
+    }
+  </ul>
+</section>
